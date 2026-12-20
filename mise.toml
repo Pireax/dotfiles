@@ -1,0 +1,58 @@
+[tools]
+fnox = "latest"
+age = "latest"
+
+[settings]
+dotfiles.root = "."
+dotfiles.windows_symlinks = true
+
+[dotfiles]
+"~/.config/mise" = { source = "home/.config/mise", mode = "symlink" }
+"~/.gitconfig" = { source = "home/.gitconfig", mode = "symlink" }
+"~/.ideavimrc" = { source = "home/.ideavimrc", mode = "symlink" }
+"~/.vsvimrc" = { source = "home/.vsvimrc", mode = "symlink" }
+"~/.vimgolf/config.yaml" = { mode = "fnox", depends = ["fnox"] }
+
+[dotfile_groups.fnox]
+root = "home/.config/fnox"
+target = "~/.config/fnox"
+exclude = ["config.toml"]
+
+[dotfile_groups.fnox.entries."~/.config/fnox/config.toml"]
+source = "config.toml"
+mode = "symlink"
+variants = [
+    { os = "linux", target = "~/.config/fnox/config.toml" },
+    { os = "windows", target = "~/AppData/Local/fnox/config.toml" }
+]
+
+[dotfiles.nvim]
+source = "home/.config/nvim"
+mode = "symlink"
+variants = [
+  { os = "linux", target = "~/.config/nvim" },
+  { os = "windows", target = "~/AppData/Local/nvim" },
+]
+
+[dotfiles.vscode]
+source = "home/.config/Code"
+mode = "symlink-each"
+variants = [
+    { os = "linux", target = "~/.config/Code" },
+    { os = "windows", target = "~/AppData/Roaming/Code" }
+]
+
+[dotfiles.pwsh]
+source = "home/.config/powershell"
+mode = "symlink-each"
+variants = [
+    { os = "windows", target = "~/Documents/PowerShell" },
+    { os = "linux", target = "~/.config/powershell" }
+]
+
+[dotfiles.ahk]
+source = "AutoHotkey"
+mode = "symlink-each"
+variants = [
+    { os = "windows", target = "~/Documents/AutoHotkey" }
+]

@@ -1,0 +1,12 @@
+{
+    "editor.lineNumbers": "relative",
+
+    "vim.hlsearch": true,
+    "vim.leader": "<space>",
+    "vim.normalModeKeyBindingsNonRecursive": [
+        {
+            "before": ["<leader>", "p"],
+            "commands": ["workbench.action.quickOpen"]
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+[bootstrap.packages]
+"winget:VideoLAN.VLC" = "latest"
+
+"winget:Git.Git" = "latest"
+"winget:BurntSushi.ripgrep.MSVC" = "latest"
+"winget:Microsoft.PowerShell" = "latest"
+"winget:Neovim.Neovim" = "latest"
+"winget:Microsoft.VisualStudioCode" = "latest"
+
+[tasks.bootstrap]
+description = "Configure applications"
+run = [
+    "code --install-extension vscodevim.vim",
+    "PowerShellGet\\Install-Module posh-git -Scope CurrentUser -Force"
+]
+
+[tools]
+node = "latest"
+"npm:prettier" = "latest"
+
+[env]
+    EDITOR = "nvim"

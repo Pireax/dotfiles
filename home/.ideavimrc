@@ -1,0 +1,36 @@
+set visualbell
+
+set which-key
+set notimeout
+let g:WhichKey_ShowVimActions = "true"
+
+set number
+set relativenumber
+
+set scrolloff=8
+
+set iskeyword-=_
+
+let mapleader=" "
+
+nmap gI <Action>(GotoImplementation)
+nmap gr <Action>(FindUsages)
+
+nmap <leader>rr <Action>(RenameElement)
+nmap <leader>rf <Action>(IntroduceField)
+nmap <leader>rp <Action>(IntroduceParameter)
+nmap <leader>rt <Action>(Refactorings.QuickListPopupAction)
+
+nmap <leader>bs <Action>(BuildWholeSolutionAction)
+nmap <leader>bp <Action>(BuildCurrentProject)
+
+nmap <leader>tc <Action>(RiderUnitTestRunContextAction)
+nmap <leader>ts <Action>(RiderUnitTestRunCurrentSessionAction)
+
+nmap zl :so ~/.ideavimrc<CR>
+
+map <C-p> <Action>(GotoFile)
+nmap <leader><leader> :action SearchEverywhere<CR><BS>
+
+nmap <leader>a <Action>(ShowIntentionActions)
+

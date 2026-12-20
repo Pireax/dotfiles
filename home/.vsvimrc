@@ -1,0 +1,39 @@
+set notimeout
+
+set number
+set relativenumber
+
+set scrolloff=8
+
+let mapleader = " "
+
+inoremap <C-BS> <C-o>db
+
+map gd :vsc Edit.GoToDefinition<CR>
+map gr :vsc Edit.FindAllReferences<CR>
+map gD :vsc Edit.GoToDeclaration<CR>
+map gI :vsc Edit.GoToImplementation<CR>
+
+map <C-o> :vsc View.NavigateBackward<CR>
+map <C-i> :vsc View.NavigateForward<CR>
+
+map <C-p> :vsc Edit.GoToFile<CR>
+
+map <leader>rr :vsc Refactor.Rename<CR>
+map <leader>rf :vsc Refactor.EncapsulateField<CR>
+
+map <leader>bs :vsc Build.BuildSolution<CR>
+map <leader>bp :vsc Build.BuildOnlyProject<CR>
+
+map <leader>tt :vsc TestExplorer.ShowTestExplorer<CR>
+map <leader>ts :vsc RunAllTestsInSolution<CR>
+map <leader>tc :vsc TestExplorer.RunAllTestsInContext<CR>
+map <leader>tC :vsc RunTestsInClass<CR>
+
+map <leader>a :vsc View.QuickActions<CR>
+
+map <leader>d :vsc Edit.PeekDefinition<CR>
+map <leader>u :vsc ReSharper.ReSharper_UnitTestDebugContext<CR>
+
+map zl :so ~/.vsvimrc<CR>
+
